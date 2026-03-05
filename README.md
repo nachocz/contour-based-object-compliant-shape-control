@@ -1,6 +1,6 @@
 # Contour based object-compliant shape control
 
-To access the paper and the user-friendly guide **[[visit the pages site https://nachocz.github.io/paper_to_web/index.html](https://nachocz.github.io/paper_to_web/index.html)](https://nachocz.github.io/contour-based-object-compliant-shape-control/)**
+To access the paper and the user-friendly guide **[https://nachocz.github.io/paper_to_web/index.html](https://nachocz.github.io/contour-based-object-compliant-shape-control/)**
 
 The complete paper content, figures, references, and interactive features are available on the website above.
 
