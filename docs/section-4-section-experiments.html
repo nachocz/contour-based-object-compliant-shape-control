@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4. Experiments — Contour based object-compliant shape control</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- KaTeX for math rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body, {
+            delimiters: [
+                {left: '\\[', right: '\\]', display: true},
+                {left: '\\(', right: '\\)', display: false},
+                {left: '$$', right: '$$', display: true},
+                {left: '$', right: '$', display: false}
+            ],
+            throwOnError: false
+        });"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Top navigation bar -->
+<nav class="top-nav" id="topNav">
+    <div class="nav-inner">
+        <a href="index.html" class="nav-title">OBJECT-COMPLIANT SHAPE CONTROL</a>
+        <div class="nav-section-select">
+            <select id="sectionSelect" onchange="if(this.value) window.location.href=this.value;">
+                <option value="index.html">Home</option>
+<option value="section-1-introduction.html">1. Introduction</option>
+<option value="section-2-section-defEnergy.html">2. Geometry-based deformation energy</option>
+<option value="section-3-section-shapecompliant.html">3. OCSC framework</option>
+<option value="section-4-section-experiments.html" selected>4. Experiments</option>
+<option value="section-5-conclusions.html">5. Conclusions</option>
+<option value="references.html">References</option>
+            </select>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="references.html">References</a>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- Hero / Paper header (only on index page) -->
+<header class="hero hidden">
+    <div class="hero-inner">
+        <p class="hero-journal">IEEE RA-L · 2023</p>
+        <h1 class="hero-title">Contour based object-compliant shape control</h1>
+        <p class="hero-authors">Ignacio Cuiral-Zueco, Yiannis Karayiannidis, Gonzalo López-Nicolás</p>
+        <p class="hero-affiliations">Manuscript received March 10, 2023; Accepted June 23, 2023. This paper was recommended for publication by Editor P. Vasseur upon evaluation of the Associate Editor and Reviewers' comments.
+This work was supported via projects PID2021-124137OB-I00 and TED2021-130224B-I00 funded by MCIN/AEI/10.13039/501100011033, by ERDF A way of making Europe and by the European Union NextGenerationEU/PRTR. This work was also partially supported by the Wallenberg AI, Autonomous Systems and Software Program (WASP) funded by the Knut and Alice Wallenberg Foundation.</p>
+    </div>
+</header>
+
+<!-- Main layout: sidebar + content -->
+<div class="layout">
+
+    <!-- Sidebar / Table of Contents -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-inner">
+            <h3 class="sidebar-title">Contents</h3>
+            <nav class="sidebar-nav" id="toc">
+                <ul class="toc-list"><li class="toc-section "><a href="section-1-introduction.html">1. Introduction</a>
+</li>
+<li class="toc-section "><a href="section-2-section-defEnergy.html">2. Geometry-based deformation energy</a>
+</li>
+<li class="toc-section "><a href="section-3-section-shapecompliant.html">3. OCSC framework</a>
+</li>
+<li class="toc-section active"><a href="section-4-section-experiments.html">4. Experiments</a>
+</li>
+<li class="toc-section "><a href="section-5-conclusions.html">5. Conclusions</a>
+</li></ul>
+            </nav>
+            <div class="sidebar-refs">
+                <a href="references.html" class="sidebar-refs-link">References</a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main content area -->
+    <main class="content">
+        <section class="section-content"><h2 id="section:experiments" class="section-heading"><span class="sec-num">4</span> Experiments</h2>
+<div class="section-body"><figure class="survey-figure" id="fig:exp81">
+<img src="img/cuiral6.png" alt="Figure" loading="lazy">
+<figcaption><strong>Figure 6.</strong> Four experiments involve shape control of a sweater (right gripper is fixed). The object-compliant performance of four shape control strategies is compared, reducing respectively \(E_{\mathrm{FT}}\) (Exp.&nbsp;3.1), \(E_{\mathrm{P2P}}\) (Exp.&nbsp;3.2), \(E_{\mathrm{MSN}}\) (Exp.&nbsp;3.3) and \(E_{\mathrm{OC}}\) (Exp.&nbsp;3.4). Experiment 3.4 reduces \(E_{\mathrm{OC}}\) (<a href="section-3-section-shapecompliant.html#eq:OCenergy" class="ref">10</a>) with \(\beta=1\) and \(r_{\mathrm{OC}}=0.1r_{\rm{max}}\) thus penalising relatively local deformations. Elements in graphs and plots are introduced in the description of <a href="section-2-section-defEnergy.html#fig:expmapping" class="figref">Fig.&nbsp;3</a> except for the box-plot on the right, which represents the deformation cost distribution of each strategy according to \(E_{\mathrm{MSN}}(\gamma(t_0),\gamma(t))\). First plot (left) shows how all strategies lead to similar final absolute error values. In the middle plot, Exp.&nbsp;3.4 leads to the lowest deformation path (purple line). This is shown in the shape evolution sequences (above), where Exp.&nbsp;3.4 generates almost no changes in the local curvature of the shape besides the bending in the pivoting region (centre of the object). The equivalence of \(E_{\mathrm{P2P}}\) and \(E_{\mathrm{FT}}\) (lemma <a href="section-2-section-defEnergy.html#lemma1" class="ref">ref</a>) is exemplified in Exp.&nbsp;3.1 and Exp.&nbsp;3.2: both extrinsic energies follow similar shape evolution paths (middle plot), generate large deformations and, unlike Exp.&nbsp;3.3 and Exp.&nbsp;3.4, lead to curvature error in the middle part of the object (see the \(t_{f}\) instants above).</figcaption>
+</figure><p>The first group of experiments (<a href="#fig:exp81" class="figref">Fig.&nbsp;6</a>) compares the performance of a Jacobian-based control law applied to four different energies, particularly \(E_{\mathrm{P2P}}, E_{\mathrm{FT}}, E_{\mathrm{MSN}}\) and \(E_{\mathrm{OC}}\) (Exp. 3.1 to 3.4, respectively). The extrinsic shape energies \(E_{\mathrm{FT}}\) and \(E_{\mathrm{P2P}}\) lead to larger deformation paths (i.e., equivalent paths, lemma <a href="section-2-section-defEnergy.html#lemma1" class="ref">ref</a>), whereas the strategy that seeks reducing \(E_{\mathrm{OC}}\) leads to lower deformation.  Note time instant \(t_1\) where, if instead of cloth a thin metal sheet was being deformed, \(E_{\mathrm{MSN}}\) would likely lead to high compression and higher chances of bucking, whereas \(E_{\mathrm{OC}}\) generates a less aggressive shape evolution. In experiment 3.4, the solution trajectory of the robot arm performs a longer circular arch, thus leading to a slightly slower performance.  Further analysis is presented in the description of <a href="#fig:exp81" class="figref">Fig.&nbsp;6</a>. Experiments 4.1 and 4.2 in <a href="#fig:exp9" class="figref">Fig.&nbsp;7</a> illustrate the performance of (<a href="section-3-section-shapecompliant.html#eq:pistrain" class="ref">12</a>) as an approximation of a local strain measure. They compare \(e(t)\) (Exp.&nbsp;4.1) and \(\epsilon(t)\) (Exp.&nbsp;4.2) as approximations of an object&#x27;s strain (with strain limit 1.5 as input information). Measure \(e(t)\) leads to an over-stretching action that causes gripper failure. On the other hand,  \(\epsilon(t)\) allows to properly stop the process thus preventing failure (see description on <a href="#fig:exp9" class="figref">Fig.&nbsp;7</a> for more insights).</p><figure class="survey-figure" id="fig:exp9">
+<img src="img/cuiral7.png" alt="Figure" loading="lazy">
+<figcaption><strong>Figure 7.</strong> Stretching process of a cardboard piece towards an unfeasible target shape that requires over-stretching the object.  In the plots, average values \(\epsilon_{avg}(t)\equiv e(t)\), maximum \(\epsilon_{{max}}(t)\) and minimum \(\epsilon_{min}(t)\) values of \(\epsilon(s,t)\) with respect to \(s\) are plotted, hence the dependence on \(s\) has been removed from the y-axis label.  The system receives as input the strain limit of \(\epsilon_{limit}=1.5\). In Exp.&nbsp;4.1 the strain is measured through e(t) whereas in Exp.&nbsp;4.2 \(\epsilon(t)\) is used as local strain measure. This task involves unevenly distributed contour length changes: vertical sides of the shape do not change their length. In Exp.&nbsp;4.1, Strain measure \(e(t)\) does not perceive the limit \(\epsilon_{limit}=1.5\) being reached, thus the object is over-stretched leading to grip failure: note the abrupt change in plot 4.1 (around second 45). Local strain measure \(\epsilon_{{max}}(t)\) in Exp.&nbsp;4.2 allows to stop the control when the strain limit is reached. Note that \(\epsilon(t)\) also allows (through \(\epsilon_{min}(t)\)) to consider the maximum local compression that takes place on the object.</figcaption>
+</figure></div></section>
+
+        <!-- Prev / Next navigation -->
+        <div class="page-nav">
+            <a href="section-3-section-shapecompliant.html" class="nav-btn prev-btn">← 3. OCSC framework</a>
+            <a href="section-5-conclusions.html" class="nav-btn next-btn">5. Conclusions →</a>
+        </div>
+    </main>
+</div>
+
+<!-- Back to top button -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+<!-- Scripts -->
+<script src="js/main.js"></script>
+
+</body>
+</html>

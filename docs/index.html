@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contour based object-compliant shape control</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- KaTeX for math rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body, {
+            delimiters: [
+                {left: '\\[', right: '\\]', display: true},
+                {left: '\\(', right: '\\)', display: false},
+                {left: '$$', right: '$$', display: true},
+                {left: '$', right: '$', display: false}
+            ],
+            throwOnError: false
+        });"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Top navigation bar -->
+<nav class="top-nav" id="topNav">
+    <div class="nav-inner">
+        <a href="index.html" class="nav-title">OBJECT-COMPLIANT SHAPE CONTROL</a>
+        <div class="nav-section-select">
+            <select id="sectionSelect" onchange="if(this.value) window.location.href=this.value;">
+                <option value="index.html" selected>Home</option>
+<option value="section-1-introduction.html">1. Introduction</option>
+<option value="section-2-section-defEnergy.html">2. Geometry-based deformation energy</option>
+<option value="section-3-section-shapecompliant.html">3. OCSC framework</option>
+<option value="section-4-section-experiments.html">4. Experiments</option>
+<option value="section-5-conclusions.html">5. Conclusions</option>
+<option value="references.html">References</option>
+            </select>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="references.html">References</a>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- Hero / Paper header (only on index page) -->
+<header class="hero visible">
+    <div class="hero-inner">
+        <p class="hero-journal">IEEE RA-L · 2023</p>
+        <h1 class="hero-title">Contour based object-compliant shape control</h1>
+        <p class="hero-authors">Ignacio Cuiral-Zueco, Yiannis Karayiannidis, Gonzalo López-Nicolás</p>
+        <p class="hero-affiliations">I. Cuiral-Zueco and G. López-Nicolás are with Instituto de Investigación en Ingeniería de Aragón, Universidad de Zaragoza, Spain,  ignaciocuiral@unizar.es,  gonlopez@unizar.es. </p>
+        <p class="hero-affiliations">Y. Karayiannidis is with Department of Automatic Control, Lund University, and is a member of the ELLIIT Strategic Research Area, yiannis@control.lth.se.</p>
+    </div>
+</header>
+
+<!-- Main layout: sidebar + content -->
+<div class="layout">
+
+    <!-- Sidebar / Table of Contents -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-inner">
+            <h3 class="sidebar-title">Contents</h3>
+            <nav class="sidebar-nav" id="toc">
+                <ul class="toc-list"><li class="toc-section "><a href="section-1-introduction.html">1. Introduction</a>
+</li>
+<li class="toc-section "><a href="section-2-section-defEnergy.html">2. Geometry-based deformation energy</a>
+</li>
+<li class="toc-section "><a href="section-3-section-shapecompliant.html">3. OCSC framework</a>
+</li>
+<li class="toc-section "><a href="section-4-section-experiments.html">4. Experiments</a>
+</li>
+<li class="toc-section "><a href="section-5-conclusions.html">5. Conclusions</a>
+</li></ul>
+            </nav>
+            <div class="sidebar-refs">
+                <a href="references.html" class="sidebar-refs-link">References</a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main content area -->
+    <main class="content">
+        
+            
+            <div class="cite-block">
+                <h3 class="cite-block-title">Cite this paper</h3>
+                <div class="cite-tab-row">
+                    <button class="cite-tab active" data-target="cite-text">Text</button>
+                    <button class="cite-tab" data-target="cite-bib">BibTeX</button>
+                </div>
+                <div class="cite-panel" id="cite-text">
+                    <p class="cite-text-content">I. Cuiral-Zueco, Y. Karayiannidis, and G. López-Nicolás, &ldquo;Contour Based Object-Compliant Shape Control&rdquo;, in <em>IEEE Robotics and Automation Letters</em>, vol.&nbsp;8, no.&nbsp;8, pp.&nbsp;5164-5171, 2023, <a href="https://doi.org/10.1109/LRA.2023.3292617" target="_blank">doi:&nbsp;10.1109/LRA.2023.3292617</a>.</p>
+                    <button class="cite-copy-btn" data-clip="cite-text-content" title="Copy to clipboard">Copy</button>
+                </div>
+                <div class="cite-panel" id="cite-bib" style="display:none;">
+                    <pre class="cite-bibtex-content">@ARTICLE{10173570,
+  author = {Cuiral-Zueco, Ignacio and Karayiannidis, Yiannis and López-Nicolás, Gonzalo},
+  title = {Contour Based Object-Compliant Shape Control},
+  journal = {IEEE Robotics and Automation Letters},
+  year = {2023},
+  volume = {8},
+  number = {8},
+  pages = {5164-5171},
+  doi = {10.1109/LRA.2023.3292617},
+  keywords = {Shape;Deformation;Shape control;Measurement;Costs;Grippers;Task analysis;Multi-robot systems;perception for grasping and manipulation;shape control;visual servoing}
+}</pre>
+                    <button class="cite-copy-btn" data-clip="cite-bibtex-content" title="Copy to clipboard">Copy</button>
+                </div>
+            </div>
+            <section class="abstract-section" id="abstract">
+                <h2 class="section-heading">Abstract</h2>
+                <div class="abstract-text">Shape control strategies seek to bring deformable objects towards a desired target shape. However, conventional methods focus on reaching the target shape without considering the extent to which the object is deformed during the control process. Control actions may generate unnecessary deformations and thus increase the possibility of object over-stressing and failure. In this paper we tackle the problem of vision-based object-compliant shape control (OCSC) with focus on 2D contours of texture-less objects. We propose a novel shape control framework that makes use of a multi-scale analysis of the contour&#x27;s length and curvature to reduce the amount of deformation objects need to undergo during the shape control task. We evaluate our approach with simulations and experiments.</div>
+            </section>
+            
+            <hr class="section-divider">
+            <section id="video">
+                <h2 class="section-heading">Video</h2>
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/4NhxhkhTDOc"
+                            title="Paper video" frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen></iframe>
+                </div>
+            </section>
+            <hr class="section-divider">
+            <section id="overview">
+                <h2 class="section-heading">Sections Overview</h2>
+                <ul class="overview-list"><li><a href="section-1-introduction.html"><strong>Section 1.</strong> Introduction</a></li>
+<li><a href="section-2-section-defEnergy.html"><strong>Section 2.</strong> Geometry-based deformation energy</a></li>
+<li><a href="section-3-section-shapecompliant.html"><strong>Section 3.</strong> OCSC framework</a></li>
+<li><a href="section-4-section-experiments.html"><strong>Section 4.</strong> Experiments</a></li>
+<li><a href="section-5-conclusions.html"><strong>Section 5.</strong> Conclusions</a></li></ul>
+            </section>
+            
+            <hr class="section-divider">
+            <section id="acknowledgements">
+                <h2 class="section-heading">Acknowledgements</h2>
+                <div class="section-body">
+                    <p>This work was supported via projects PID2021-124137OB-I00 and TED2021-130224B-I00 funded by MCIN/AEI/10.13039/501100011033, by ERDF A way of making Europe and by the European Union NextGenerationEU/PRTR. This work was also partially supported by the Wallenberg AI, Autonomous Systems and Software Program (WASP) funded by the Knut and Alice Wallenberg Foundation.</p>
+                </div>
+            </section>
+            
+            <hr class="section-divider">
+            <section id="authors">
+                <h2 class="section-heading">Authors</h2>
+                <div class="section-body">
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 8px;"><a href="https://nachocz.github.io/ignacio-cuiral-zueco.github.io/" target="_blank" style="color: var(--color-primary); text-decoration: none; font-family: var(--font-sans); font-weight: 500;">Ignacio Cuiral-Zueco</a></li><li style="margin-bottom: 8px;"><a href="https://ieeexplore.ieee.org/author/37300987100" target="_blank" style="color: var(--color-primary); text-decoration: none; font-family: var(--font-sans); font-weight: 500;">Yiannis Karayiannidis</a></li><li style="margin-bottom: 8px;"><a href="http://webdiis.unizar.es/~glopez" target="_blank" style="color: var(--color-primary); text-decoration: none; font-family: var(--font-sans); font-weight: 500;">Gonzalo López-Nicolás</a></li>
+                    </ul>
+                </div>
+            </section>
+        
+
+        <!-- Prev / Next navigation -->
+        <div class="page-nav">
+            
+            <a href="section-1-introduction.html" class="nav-btn next-btn">Next: 1. Introduction →</a>
+        </div>
+    </main>
+</div>
+
+<!-- Back to top button -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+<!-- Scripts -->
+<script src="js/main.js"></script>
+
+</body>
+</html>

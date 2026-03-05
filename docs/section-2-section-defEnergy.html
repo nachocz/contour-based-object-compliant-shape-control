@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2. Geometry-based deformation energy — Contour based object-compliant shape control</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- KaTeX for math rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body, {
+            delimiters: [
+                {left: '\\[', right: '\\]', display: true},
+                {left: '\\(', right: '\\)', display: false},
+                {left: '$$', right: '$$', display: true},
+                {left: '$', right: '$', display: false}
+            ],
+            throwOnError: false
+        });"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Top navigation bar -->
+<nav class="top-nav" id="topNav">
+    <div class="nav-inner">
+        <a href="index.html" class="nav-title">OBJECT-COMPLIANT SHAPE CONTROL</a>
+        <div class="nav-section-select">
+            <select id="sectionSelect" onchange="if(this.value) window.location.href=this.value;">
+                <option value="index.html">Home</option>
+<option value="section-1-introduction.html">1. Introduction</option>
+<option value="section-2-section-defEnergy.html" selected>2. Geometry-based deformation energy</option>
+<option value="section-3-section-shapecompliant.html">3. OCSC framework</option>
+<option value="section-4-section-experiments.html">4. Experiments</option>
+<option value="section-5-conclusions.html">5. Conclusions</option>
+<option value="references.html">References</option>
+            </select>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="references.html">References</a>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- Hero / Paper header (only on index page) -->
+<header class="hero hidden">
+    <div class="hero-inner">
+        <p class="hero-journal">IEEE RA-L · 2023</p>
+        <h1 class="hero-title">Contour based object-compliant shape control</h1>
+        <p class="hero-authors">Ignacio Cuiral-Zueco, Yiannis Karayiannidis, Gonzalo López-Nicolás</p>
+        <p class="hero-affiliations">Manuscript received March 10, 2023; Accepted June 23, 2023. This paper was recommended for publication by Editor P. Vasseur upon evaluation of the Associate Editor and Reviewers' comments.
+This work was supported via projects PID2021-124137OB-I00 and TED2021-130224B-I00 funded by MCIN/AEI/10.13039/501100011033, by ERDF A way of making Europe and by the European Union NextGenerationEU/PRTR. This work was also partially supported by the Wallenberg AI, Autonomous Systems and Software Program (WASP) funded by the Knut and Alice Wallenberg Foundation.</p>
+    </div>
+</header>
+
+<!-- Main layout: sidebar + content -->
+<div class="layout">
+
+    <!-- Sidebar / Table of Contents -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-inner">
+            <h3 class="sidebar-title">Contents</h3>
+            <nav class="sidebar-nav" id="toc">
+                <ul class="toc-list"><li class="toc-section "><a href="section-1-introduction.html">1. Introduction</a>
+</li>
+<li class="toc-section active"><a href="section-2-section-defEnergy.html">2. Geometry-based deformation energy</a>
+<ul>
+<li class="toc-subsection"><a href="#proposed-multi-scale-normal-msn-energy-emathrmmsn">2.1. Proposed multi-scale normal (MSN) energy: $E_{\mathrm{MSN}}$</a>
+</li>
+<li class="toc-subsection"><a href="#characteristics-of-emathrmmsn-as-a-shape-metric">2.2. Characteristics of $E_{\mathrm{MSN}}$ as a shape metric</a>
+<ul>
+<li class="toc-subsubsection"><a href="#invariance-to-se2">2.2.1. Invariance to SE(2)</a></li>
+<li class="toc-subsubsection"><a href="#multi-scale-scope">2.2.2. Multi-scale scope</a></li>
+<li class="toc-subsubsection"><a href="#use-of-elastic-mapping">2.2.3. Use of elastic mapping</a></li>
+<li class="toc-subsubsection"><a href="#joint-intrinsic-extrinsic-metric">2.2.4. Joint intrinsic-extrinsic metric</a></li>
+</ul>
+</li>
+<li class="toc-subsection"><a href="#extrinsically-defined-shape-energies">2.3. Extrinsically-defined shape energies</a>
+</li>
+<li class="toc-subsection"><a href="#validation-of-emathrmmsn-for-ocsc">2.4. Validation of $E_{\mathrm{MSN}}$ for OCSC</a>
+</li>
+</ul>
+</li>
+<li class="toc-section "><a href="section-3-section-shapecompliant.html">3. OCSC framework</a>
+</li>
+<li class="toc-section "><a href="section-4-section-experiments.html">4. Experiments</a>
+</li>
+<li class="toc-section "><a href="section-5-conclusions.html">5. Conclusions</a>
+</li></ul>
+            </nav>
+            <div class="sidebar-refs">
+                <a href="references.html" class="sidebar-refs-link">References</a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main content area -->
+    <main class="content">
+        <section class="section-content"><h2 id="section:defEnergy" class="section-heading"><span class="sec-num">2</span> Geometry-based deformation energy</h2>
+<h3 id="proposed-multi-scale-normal-msn-energy-emathrmmsn" class="section-heading"><span class="sec-num">2.1</span> Proposed multi-scale normal (MSN) energy: $E_{\mathrm{MSN}}$</h3>
+<div class="section-body"><p>In this section we present a geometry-based deformation energy for OCSC. In texture-less objects, the only visual indicators of objects undergoing deformations are the local changes in length and curvature of their contour. We therefore define our analysis using these two key elements.</p><p>Our proposed energy relies on a shape representation analogous to the discrete multi-scale Laplacian descriptors presented in (<a href="references.html#ref-cuiraliros2021" class="citation" title="Multi-scale Laplacian-based FMM for shape control">Cuiral-Zueco and López-Nicolás, 2021</a>) for elastic contour mapping. We define a continuous multi-scale normal (MSN) shape representation that provides a notion of <em>multi-scale mean curvature</em>. We make use of geodesic balls \(B(s,r)\subseteq \gamma(s)\) centred at \(s\) with radius \(r\in(0,r_{\rm{max}}]\subset\mathbb{R},\) (<a href="section-1-introduction.html#fig:setup" class="figref">Fig.&nbsp;2</a>), being \(r_{\rm{max}}=l(t)/2\) and \(l(t)\in\mathbb{R}\) the total contour length. In this paper we will refer to radius \(r\) as scale of analysis (or simply <em>scale</em>). A scale defines the neighbouring region (i.e., the scope of analysis) at a given point \(s\). 
+Therefore, our proposed shape representation \(\mathbf{l}(s,r)\in\mathbb{R}^2\) is obtained as
+<span id="eq:MSNdescriptor"></span>\[
+     \mathbf{l}(s,r)=-\frac{1}{{r}}\int_{B(s,r)}\mathbf{x}^{\Re(s)}(s')\mathrm{d}l,
+    \tag{1}
+\]
+where \(\mathbf{x}^{\Re(s)}(s')=(x^{\Re(s)}(s'),y^{\Re(s)}(s'))^\intercal\in\mathbb{R}^2\) are the extrinsic position vectors of points  corresponding to parameter values \(s'\in B(s,r)\) and expressed in the reference \(\Re(s)\). Element \(\mathrm{d}l\) in (<a href="#eq:MSNdescriptor" class="ref">1</a>) is the differential element of contour length \(l(t)\). As \(r\rightarrow 0\), (<a href="#eq:MSNdescriptor" class="ref">1</a>) leads to the curvature weighted normal vectors (referred to \(\Re(s)\)). Coordinates of points within the integration domain are still expressed from frame \(\Re(s)\not\equiv \Re(s')\) and, therefore, descriptors \(\mathbf{l}(s,r)\) constitute both intrinsic and extrinsic descriptors (<a href="references.html#ref-bronstein2007rock" class="citation" title="Rock, paper, and scissors: extrinsic vs. intrinsic similarity of non-rigid shapes">Bronstein et al., 2007</a>).</p><p>Consider \(\bar{s}=\Pi(s,t)\) where \(\Pi(s,t):\gamma(t)\rightarrow \bar{\gamma}\) is an elastic map (diffeomorphism) that maximises multi-scale curvature similarity between contours. Using the shape representation (<a href="#eq:MSNdescriptor" class="ref">1</a>), we define shape error \(\mathbf{e}_{\mathrm{MSN}}\) as
+<span id="eq:MSNerror"></span>\[
+\mathbf{e}_{\mathrm{MSN}}(s,r,t)=\mathbf{l}(s,r,t)-\bar{\mathbf{l}}(\Pi(s,t),r),
+    \tag{2}
+\]
+where \(\bar{\mathbf{l}}(\Pi(s,t),r)\) constitutes the multi-scale normal (MSN) descriptor of the target shape at point \(\Pi(s,t)=\bar{s}\). Using error (<a href="#eq:MSNerror" class="ref">2</a>) we introduce our proposed geometry-based deformation energy as:
+<span id="eq:MSNenergy"></span>\[
+    E_{\mathrm{MSN}}(\gamma(t),\bar{\gamma})=\begin{matrix} \\
+\text{min} \\ \Pi
+\end{matrix}
+\int_{0}^{l(t)}\int_{0}^{r_{\rm{max}}}\mathbf{e}_{\mathrm{MSN}}^\intercal\mathbf{e}^{}_{\mathrm{MSN}}\mathrm{d}r\mathrm{d}s,
+\tag{3}
+\]
+where \(l(t)\) is the length of curve \(\gamma(t)\). The optimisation process for obtaining \(\Pi\) in 1D domains can be performed by means of the Fast Marching Method (as proposed in (<a href="references.html#ref-cuiraliros2021" class="citation" title="Multi-scale Laplacian-based FMM for shape control">Cuiral-Zueco and López-Nicolás, 2021</a>)).</p></div>
+<h3 id="characteristics-of-emathrmmsn-as-a-shape-metric" class="section-heading"><span class="sec-num">2.2</span> Characteristics of $E_{\mathrm{MSN}}$ as a shape metric</h3>
+<div class="section-body"><p>Energy \(E_{\mathrm{MSN}}\) quantifies differences between shapes through their geometric features as it constitutes a metric in shape space as defined in (<a href="references.html#ref-al2013continuous" class="citation" title="Continuous procrustes distance between two surfaces">Al-Aifari et al., 2013</a>). That is, considering three shapes \(\gamma_1, \gamma_2\) and \(\gamma_3\):</p><p>\[
+\begin{split}
+    E_{\mathrm{MSN}}(\gamma_1,\gamma_2)=E_{\mathrm{MSN}}(\gamma_2,\gamma_1),
+    \\
+    E_{\mathrm{MSN}}(\gamma_1,\gamma_2)=0\,\Rightarrow \gamma_1\equiv \gamma_2,
+    \\
+    E_{\mathrm{MSN}}(\gamma_1,\gamma_3)\leq E_{\mathrm{MSN}}(\gamma_1,\gamma_2)+E_{\mathrm{MSN}}(\gamma_2,\gamma_3).
+\end{split}
+\]</p><p>Some relevant features of metric \(E_{\mathrm{MSN}}\) for OCSC are:</p></div>
+<h4 id="invariance-to-se2" class="section-heading"><span class="sec-num">2.2.1</span> Invariance to SE(2)</h4>
+<div class="section-body">\(E_{\mathrm{MSN}}\) decouples rigid motions from shape-defining characteristics. Our analysis is performed from local frames \(\Re(s)\) (and \(\bar{\Re}(\bar{s})\)) thus making errors (<a href="#eq:MSNerror" class="ref">2</a>) locally invariant to SE(2) and energy (<a href="#eq:MSNenergy" class="ref">3</a>) globally invariant to SE(2). In the literature, a common approach for ensuring SE(2) invariance involves using the Procrustes rigid transform (<a href="references.html#ref-lopez2020simultaneous" class="citation" title="Simultaneous shape control and transport with multiple robots">López-Nicolás et al., 2020</a>; <a href="references.html#ref-al2013continuous" class="citation" title="Continuous procrustes distance between two surfaces">Al-Aifari et al., 2013</a>; <a href="references.html#ref-jermyn2012elastic" class="citation" title="Elastic shape matching of parameterized surfaces using square root normal fields">Jermyn et al., 2012</a>). However, a global rigid adjustment of the target shape may increment local errors for which no corrective action can be taken (deformable objects can be highly under-actuated).</div>
+<h4 id="multi-scale-scope" class="section-heading"><span class="sec-num">2.2.2</span> Multi-scale scope</h4>
+<div class="section-body">Given an unfeasible target shape (conditioned by both the deformation properties of the object and the configuration of the grippers), a multi-scale analysis allows the error reduction of geometric features appearing at larger scales, while simultaneously preserving local geometric features.</div>
+<h4 id="use-of-elastic-mapping" class="section-heading"><span class="sec-num">2.2.3</span> Use of elastic mapping</h4>
+<div class="section-body">Geometry-preserving elastic maps favour shape evolution paths of lower deformation. Conventional approaches such as (<a href="references.html#ref-lopez2020simultaneous" class="citation" title="Simultaneous shape control and transport with multiple robots">López-Nicolás et al., 2020</a>) or (<a href="references.html#ref-navarro2017fourier" class="citation" title="Fourier-based shape servoing: a new feedback method to actively deform soft objects into desired 2-D image contours">Navarro-Alarcon and Liu, 2017</a>) use homogeneous mappings between contours and thus assume isometric deformations (i.e., stretching/compressing processes are assumed to be negligible). When dealing with non-isometric deformations, homogeneous mappings define errors that generate larger deformation paths (i.e., deviations that may even affect the feasibility of the task).</div>
+<h4 id="joint-intrinsic-extrinsic-metric" class="section-heading"><span class="sec-num">2.2.4</span> Joint intrinsic-extrinsic metric</h4>
+<div class="section-body"><p>\(E_{\mathrm{MSN}}\) is intrinsic, since it is defined by geodesic distances and local coordinates, and extrinsic, as it is based on the multi-scale mean normal curvature obtained from the extrinsic analysis of domains \(B(s,r)\). In shape control, a conventional approach is to minimise extrinsic energies that disregard the object&#x27;s topology. The joint intrinsic-extrinsic nature of \(E_{\mathrm{MSN}}\) makes it aware of topology changes and non-isometric deformations (<a href="references.html#ref-bronstein2007rock" class="citation" title="Rock, paper, and scissors: extrinsic vs. intrinsic similarity of non-rigid shapes">Bronstein et al., 2007</a>) leading to gentler deformation paths.</p><figure class="survey-figure" id="fig:expmapping">
+<img src="img/cuiral3.png" alt="Figure" loading="lazy">
+<figcaption><strong>Figure 3.</strong> Two experiments involving the manipulation of a sweater. Both solve the same shape control problem by reducing the shapes&#x27; Fourier-based spectral energy. Experiment 1.1 makes use of homogeneous contour mapping whereas Exp. 1.2 uses an elastic mapping that considers resemblance of local geometric features (i.e., \(E_{\mathrm{FT}}\) in (<a href="#eq:FTenergy" class="ref">6</a>)). The results are analysed through \(E_{\mathrm{MSN}}\) to validate it as a deformation measure. On the top, the initial shape state \(\gamma(s,t_0)\) (red dashed line), the shape evolution \(\gamma(t)\) (red line) and the target shape \(\bar{\gamma}\) (blue dashed line) are shown with the contour maps: thin lines linking the contours in red for the homogeneous map (Exp. 1.1) and in gray for the elastic map \(\Pi(s,t)\) (Exp. 1.2). Three relevant frames per experiment are shown (bottom left), corresponding to the time moments framed in black rectangles on the top sequences. First plot on the bottom (centred) shows the evolution of the shape error expressed in terms of \(E_{\mathrm{MSN}}(\gamma(t),\bar{\gamma})\). Second plot (bottom right) shows the evolution of the deformation cost \(E_{\mathrm{MSN}}(\gamma(t_0),\gamma(t))\) with respect to the shape error \(E_{\mathrm{MSN}}(\gamma(t),\bar{\gamma})\). In both plots, the minimum achieved error values are plotted with dashed lines. Metric \(E_{\mathrm{MSN}}\) properly represents the shape error evolution and the deformation path followed by each process. The homogeneous map deviates the shape evolution in Exp. 1.1 towards a higher deformation path (left sleeve folds inconveniently), thus hindering convergence to the desired shape. Cost \(E_{\mathrm{MSN}}(\gamma(t_0),\gamma(t))\) reflects this fact: the red line lies above the green line throughout the whole error evolution (second plot).</figcaption>
+</figure></div>
+<h3 id="extrinsically-defined-shape-energies" class="section-heading"><span class="sec-num">2.3</span> Extrinsically-defined shape energies</h3>
+<div class="section-body"><p>In this section, we revisit general definitions of the conventional extrinsic shape energies \(E_{\mathrm{P2P}}\), used in (<a href="references.html#ref-lopez2020simultaneous" class="citation" title="Simultaneous shape control and transport with multiple robots">López-Nicolás et al., 2020</a>), (<a href="references.html#ref-berenson2013manipulation" class="citation" title="Manipulation of deformable objects without modeling and simulating deformation">Berenson, 2013</a>), (<a href="references.html#ref-cuiraliros2021" class="citation" title="Multi-scale Laplacian-based FMM for shape control">Cuiral-Zueco and López-Nicolás, 2021</a>), (<a href="references.html#ref-shetab2022rigid" class="citation" title="As-Rigid-As-Possible Shape Servoing">Shetab-Bushehri et al., 2022</a>) or (<a href="references.html#ref-aranda2020monocular" class="citation" title="Monocular Visual Shape Tracking and Servoing for Isometrically Deforming Objects">Aranda et al., 2020</a>), and \(E_{\mathrm{FT}}\), used in (<a href="references.html#ref-navarro2017fourier" class="citation" title="Fourier-based shape servoing: a new feedback method to actively deform soft objects into desired 2-D image contours">Navarro-Alarcon and Liu, 2017</a>). We endow them with elastic maps in order to fairly compare their performance with our proposed energy \(E_{\mathrm{MSN}}\) in upcoming sections.</p><p>The point-to-point (P2P) error, endowed with an elastic map \(\Pi\), can be formulated as:
+<span id="eq:P2Perror"></span>\[
+    \mathbf{e}_{\mathrm{P2P}}(s,t)=\mathbf{x}(s,t)-\left(\mathbf{R}^*\bar{\mathbf{x}}(\Pi(s,t))+\mathbf{t}^*\right),
+    \tag{4}
+\]
+where \(\mathbf{x}(s,t),\bar{\mathbf{x}}(\Pi(s,t))\in\mathbb{R}^2\) are the extrinsic coordinates of the current and target contour points respectively. Transform \((\mathbf{R}^*, \mathbf{t}^*)\) is the orthogonal Procrustes rigid transform (<a href="references.html#ref-al2013continuous" class="citation" title="Continuous procrustes distance between two surfaces">Al-Aifari et al., 2013</a>) that,  by removing the rigid translation and rotation component from the point-to-point error, minimises the energy:
+<span id="eq:P2Penergy"></span>\[
+    E_{\mathrm{P2P}}(\gamma(t),\bar{\gamma})=\begin{matrix} \\
+\text{min}\\ \mathbf{R}^*,\mathbf{t}^*,\Pi
+\end{matrix}
+\int_{0}^{l(t)}\mathbf{e}_{\mathrm{P2P}}^\intercal\mathbf{e}^{}_{\mathrm{P2P}}\mathrm{d}s.
+\tag{5}
+\]
+Alternatively, energy \(E_{\mathrm{FT}}\) is defined in the frequency domain through the Fourier Transform. Consider the complex function \(z(s)=x(s)+y(s)i\), where the \(x(s)\) coordinates of \(\gamma(s)\) constitute the real term and the \(y(s)\) coordinates the imaginary term. The complex Fourier coefficients \(c_n,\bar{c}_n\) obtained from \(z(s),\bar{z}(\Pi(s))\) lead to the Fourier-based energy:
+<span id="eq:FTenergy"></span>\[
+     E_{\mathrm{FT}}(\gamma(t),\bar{\gamma})=\begin{matrix} \\
+\text{min} \\ \Pi
+\end{matrix}\sum_{n=-\infty}^{\infty}\left | c_n-\bar{c}_n \right |^2.
+\tag{6}
+\]
+Note that the summation bounds in (<a href="#eq:FTenergy" class="ref">6</a>) can be truncated thus allowing to filter out high frequency (nosiy) components.</p><p>Shape energies \(E_{\mathrm{P2P}}\) and  \(E_{\mathrm{FT}}\), defined in (<a href="#eq:P2Penergy" class="ref">5</a>) and (<a href="#eq:FTenergy" class="ref">6</a>) respectively, are equivalent (up to a Procrustes transform).</p><p>The proof follows from the direct application of Parseval&#x27;s Theorem (<a href="references.html#ref-parseval1806memoire" class="citation" title="Mémoire sur les séries et sur l’intégration complète d’une équation aux différences partielles linéaires du second ordre, à coefficients constants">Parseval, 1806</a>) to (<a href="#eq:FTenergy" class="ref">6</a>): 
+<span id="eq:FTenergyproof"></span>\[
+     \sum_{n=-\infty}^{\infty}\left | c_n-\bar{c}_n \right |^2 =\int_{0}^{l(t)}\left | z(s)-\bar{z}(\Pi(s)) \right |^2 \mathrm{d}s
+     \\
+     =\int_{0}^{l(t)}\| \mathbf{x}(s)-\mathbf{\bar{x}}(\Pi(s)) \|^2 \mathrm{d}s=
+\int_{0}^{l(t)}\mathbf{e}_{\mathrm{P2P}}^\intercal\mathbf{e}^{}_{\mathrm{P2P}}\mathrm{d}s.
+     \tag{7}
+\]</p></div>
+<h3 id="validation-of-emathrmmsn-for-ocsc" class="section-heading"><span class="sec-num">2.4</span> Validation of $E_{\mathrm{MSN}}$ for OCSC</h3>
+<div class="section-body"><p>In this section we validate \(E_{\mathrm{MSN}}\), through experiments and simulations, as a metric that allows to quantify deformation and as a shape error that produces lower deformation paths in shape control.</p><p>The experiments presented along this paper are performed on the ABB Yumi dual-arm robot using colour-based object segmentation (in CIELAB colour space) and \(\alpha\)-shape contour extraction. The continuous elastic contour map \(\Pi(s,t)\) is computed as in (<a href="references.html#ref-cuiraliros2021" class="citation" title="Multi-scale Laplacian-based FMM for shape control">Cuiral-Zueco and López-Nicolás, 2021</a>) and then sampled to interpolate values of \(\bar{\mathbf{l}}(\bar{s},r)\) in (<a href="#eq:MSNerror" class="ref">2</a>) with sub-pixel resolution. We avoid using any specific Jacobian update-rules (as in (<a href="references.html#ref-zhu2021vision" class="citation" title="Vision-based manipulation of deformable and rigid objects using subspace projections of 2-D contours">Zhu et al., 2021</a>) or (<a href="references.html#ref-navarro2017fourier" class="citation" title="Fourier-based shape servoing: a new feedback method to actively deform soft objects into desired 2-D image contours">Navarro-Alarcon and Liu, 2017</a>)) in order to compare the different energies as consistently as possible: Jacobians are experimentally estimated throughout the whole process in all the experiments.</p><p>To illustrate the performance of \(E_{\mathrm{MSN}}\) as a deformation measure, we use it to analyse the results of experiments 1.1 and 1.2 (<a href="#fig:expmapping" class="figref">Fig.&nbsp;3</a>). Both experiments involve the reduction of the shapes&#x27; Fourier-based spectral energy. However, Exp.&nbsp;1.1 uses a homogeneous contour mapping, whereas Exp.&nbsp;1.2 uses elastic mapping (i.e., \(E_{\mathrm{FT}}\) in (<a href="#eq:FTenergy" class="ref">6</a>)). As expected, the homogeneous mapping in Exp.&nbsp;1.1 generates a larger deformation process. The proposed \(E_{\mathrm{MSN}}\), used to analyse the results, properly identifies such deviation.</p><p>Given lemma <a href="#lemma1" class="ref">ref</a>, either \(E_{\mathrm{P2P}}\) in (<a href="#eq:P2Penergy" class="ref">5</a>) or \(E_{\mathrm{FT}}\) in (<a href="#eq:FTenergy" class="ref">6</a>) serve to illustrate the importance of \(E_{\mathrm{MSN}}\) being an intrinsic and extrinsic metric for OCSC. In order to provide a better insight on the characteristics of \(E_{\mathrm{MSN}}\) as object-compliant shape metric, a comparison between two simulations is illustrated in <a href="#fig:sim1" class="figref">Fig.&nbsp;4</a>. The first simulation seeks to reduce the extrinsic energy \(E_{\mathrm{P2P}}(\gamma(t),\bar{\gamma})\) whereas the second simulation reduces \(E_{\mathrm{MSN}}(\gamma(t),\bar{\gamma})\). The control strategy based on the reduction of \(E_{\mathrm{MSN}}\) leads to lower measured deformation as illustrated in the plots of <a href="#fig:sim1" class="figref">Fig.&nbsp;4</a>. Moreover, the deformation cost expressed in terms of \(E_{\mathrm{MSN}}(\gamma(t_0),\gamma(t))\) is representative of the deformation values obtained from the simulation (unlike deformation cost expressed as \(E_{\mathrm{P2P}}(\gamma(t_0),\gamma(t))\)).</p><figure class="survey-figure" id="fig:sim1">
+<img src="img/cuiral4.png" alt="Figure" loading="lazy">
+<figcaption><strong>Figure 4.</strong> Two simulations illustrate the performance of \(E_{\mathrm{MSN}}\) as shape error and deformation cost. A shape control problem is solved using two strategies, one reduces \(E_{\mathrm{P2P}}(\gamma(t),\bar{\gamma})\), the other \(E_{\mathrm{MSN}}(\gamma(t),\bar{\gamma})\). On the top sequences, the simulation deformation mesh (red triangles) and the gripper (black square) are shown along with other elements introduced in the description of <a href="#fig:expmapping" class="figref">Fig.&nbsp;3</a>. On the bottom, three plots illustrate the performance of \(E_{\mathrm{MSN}}\) as deformation energy by comparing it to the purely extrinsic energy \(E_{\mathrm{P2P}}\). The first plot shows, for both control strategies, the deformation path that shapes follow according to \(E_{\mathrm{P2P}}\), i.e., it plots deformation cost \(E_{\mathrm{P2P}}(\gamma(t_0),{\gamma}(t))\) with respect to shape error \(E_{\mathrm{P2P}}(\gamma(t),\bar{\gamma})\) (the \(E_{\mathrm{MSN}}\) based control, in green, leads to a larger cost path). The plot in the middle shows the deformation path in terms of \(E_{\mathrm{MSN}}\) (the \(E_{\mathrm{MSN}}\) based control, in green, leads to a significantly lower deformation path). The third plot validates the information provided by the \(E_{\mathrm{MSN}}\)-based analysis by showing the evolution of the actual deformation with respect to time. That is, the stretch measured in the simulation (computed as the sum of the absolute value of length variations on the mesh&#x27;s segments) is significantly larger on the strategy that reduces \(E_{\mathrm{P2P}}\).</figcaption>
+</figure><p>To further illustrate how our shape metric \(E_{\mathrm{MSN}}(\gamma(t),\bar{\gamma})\) inherently reduces not only the compression/extension strain but also the bending processes, in <a href="#fig:cable" class="figref">Fig.&nbsp;5</a> we present Exp.&nbsp;2.1 and Exp.&nbsp;2.2. They involve the manipulation of an Ethernet cable that cannot be stretched or compressed (pure isometric deformations). Strategies based on the reduction of \(E_{\mathrm{P2P}}(\gamma(t),\bar{\gamma})\) and \(E_{\mathrm{MSN}}(\gamma(t),\bar{\gamma})\) are compared again in Exp.&nbsp;2.1 and Exp.&nbsp;2.2 respectively. This particular shape control problem constitutes a clear example of how seeking a local minimum in extrinsic energies such as \(E_{\mathrm{P2P}}(\gamma(t),\bar{\gamma})\) can lead to very large deformation processes that may even result in object self-intersections. See the high deformation and self-intersection of the cable in Exp.&nbsp;2.1. On the other hand, the joint nature of \(E_{\mathrm{MSN}}(\gamma(t),\bar{\gamma})\) allows to <em>untangle</em> the cable and achieve a proper solution in Exp.&nbsp;2.2.  In Exp.&nbsp;2.2 the intrinsic nature of the \(E_{\mathrm{MSN}}\) (SE(2) invariant) seeks to match the target contour&#x27;s curvature regardless of its rigid configuration (position and orientation). That is, the strategy in Exp.&nbsp;2.2 seeks object shape control rather than object position control, as Exp.&nbsp;2.1 does.</p><figure class="survey-figure" id="fig:cable">
+<img src="img/cuiral5.png" alt="Figure" loading="lazy">
+<figcaption><strong>Figure 5.</strong> Two experiments illustrate the importance of the joint nature (both intrinsic and extrinsic) of \(E_{\mathrm{MSN}}(\gamma(t),\bar{\gamma})\) with respect to extrinsic energies such as \(E_{\mathrm{P2P}}(\gamma(t),\bar{\gamma})\). An Ethernet cable that can only be deformed isometrically needs to be <em>untangled</em> in order to achieve the shape control task (gripper on the left is fixed). Control laws in experiments 2.1 and 2.2 seek reducing \(E_{\mathrm{P2P}}(\gamma(t),\bar{\gamma})\) and \(E_{\mathrm{MSN}}(\gamma(t),\bar{\gamma})\) (respectively). Elements of the shape sequences (and the video frames) are introduced in the description of <a href="#fig:expmapping" class="figref">Fig.&nbsp;3</a>. For both experiments, the first plot (centre) shows the evolution of \(E_{\mathrm{MSN}}(\gamma(t),\bar{\gamma})\) and the second plot (right) shows the evolution of \(E_{\mathrm{P2P}}(\gamma(t),\bar{\gamma})\). Reduction of \(E_{\mathrm{P2P}}\) (extrinsic) in Exp.&nbsp;2.1 pursues a local minimum that leads to twisting the cable thus leading to large deformations, oscillations and self-occlusions that hinder the control process. Reducing \(E_{\mathrm{MSN}}\) in Exp.&nbsp;2.2 allows to <em>untangle</em> the cable and achieve a proper final shape. The evolution of the \(E_{\mathrm{P2P}}\) energy of Exp.&nbsp;2.2 (green plot on the right) shows the need of <em>escaping</em> a local minimum, i.e., temporarily increasing energy \(E_{\mathrm{P2P}}\).</figcaption>
+</figure></div></section>
+
+        <!-- Prev / Next navigation -->
+        <div class="page-nav">
+            <a href="section-1-introduction.html" class="nav-btn prev-btn">← 1. Introduction</a>
+            <a href="section-3-section-shapecompliant.html" class="nav-btn next-btn">3. OCSC framework →</a>
+        </div>
+    </main>
+</div>
+
+<!-- Back to top button -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+<!-- Scripts -->
+<script src="js/main.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1. Introduction — Contour based object-compliant shape control</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- KaTeX for math rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body, {
+            delimiters: [
+                {left: '\\[', right: '\\]', display: true},
+                {left: '\\(', right: '\\)', display: false},
+                {left: '$$', right: '$$', display: true},
+                {left: '$', right: '$', display: false}
+            ],
+            throwOnError: false
+        });"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Top navigation bar -->
+<nav class="top-nav" id="topNav">
+    <div class="nav-inner">
+        <a href="index.html" class="nav-title">OBJECT-COMPLIANT SHAPE CONTROL</a>
+        <div class="nav-section-select">
+            <select id="sectionSelect" onchange="if(this.value) window.location.href=this.value;">
+                <option value="index.html">Home</option>
+<option value="section-1-introduction.html" selected>1. Introduction</option>
+<option value="section-2-section-defEnergy.html">2. Geometry-based deformation energy</option>
+<option value="section-3-section-shapecompliant.html">3. OCSC framework</option>
+<option value="section-4-section-experiments.html">4. Experiments</option>
+<option value="section-5-conclusions.html">5. Conclusions</option>
+<option value="references.html">References</option>
+            </select>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="references.html">References</a>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- Hero / Paper header (only on index page) -->
+<header class="hero hidden">
+    <div class="hero-inner">
+        <p class="hero-journal">IEEE RA-L · 2023</p>
+        <h1 class="hero-title">Contour based object-compliant shape control</h1>
+        <p class="hero-authors">Ignacio Cuiral-Zueco, Yiannis Karayiannidis, Gonzalo López-Nicolás</p>
+        <p class="hero-affiliations">Manuscript received March 10, 2023; Accepted June 23, 2023. This paper was recommended for publication by Editor P. Vasseur upon evaluation of the Associate Editor and Reviewers' comments.
+This work was supported via projects PID2021-124137OB-I00 and TED2021-130224B-I00 funded by MCIN/AEI/10.13039/501100011033, by ERDF A way of making Europe and by the European Union NextGenerationEU/PRTR. This work was also partially supported by the Wallenberg AI, Autonomous Systems and Software Program (WASP) funded by the Knut and Alice Wallenberg Foundation.</p>
+    </div>
+</header>
+
+<!-- Main layout: sidebar + content -->
+<div class="layout">
+
+    <!-- Sidebar / Table of Contents -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-inner">
+            <h3 class="sidebar-title">Contents</h3>
+            <nav class="sidebar-nav" id="toc">
+                <ul class="toc-list"><li class="toc-section active"><a href="section-1-introduction.html">1. Introduction</a>
+<ul>
+<li class="toc-subsection"><a href="#section:relatedWork">1.1. Related work</a>
+</li>
+<li class="toc-subsection"><a href="#object-compliant-method-overview">1.2. Object-compliant method overview</a>
+</li>
+<li class="toc-subsection"><a href="#section:problemformulation">1.3. Problem setup</a>
+</li>
+</ul>
+</li>
+<li class="toc-section "><a href="section-2-section-defEnergy.html">2. Geometry-based deformation energy</a>
+</li>
+<li class="toc-section "><a href="section-3-section-shapecompliant.html">3. OCSC framework</a>
+</li>
+<li class="toc-section "><a href="section-4-section-experiments.html">4. Experiments</a>
+</li>
+<li class="toc-section "><a href="section-5-conclusions.html">5. Conclusions</a>
+</li></ul>
+            </nav>
+            <div class="sidebar-refs">
+                <a href="references.html" class="sidebar-refs-link">References</a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main content area -->
+    <main class="content">
+        <section class="section-content"><h2 id="introduction" class="section-heading"><span class="sec-num">1</span> Introduction</h2>
+<div class="section-body"><p>control is required in multiple applications such as industrial processes or domestic robotics (<a href="references.html#ref-jimenez2012survey" class="citation" title="Survey on model-based manipulation planning of deformable objects">Jiménez, 2012</a>)(<a href="references.html#ref-herguedas2019survey" class="citation" title="Survey on multi-robot manipulation of deformable objects">Herguedas et al., 2019</a>), where preserving the object&#x27;s integrity can be a critical aspect for the success of the manipulation task. Explicitly considering and analysing the extent to which an object is deformed during a shape control task constitutes an important challenge. The amount of deformation the object undergoes may be disregarded when the object allows for a large range of deformations. However, we believe that avoiding unnecessary deformations is a more reliable approach. One may suggest the use of mechanical sensors (e.g. strain gauges, torque sensors) in order to avoid reaching mechanical limits of the object (e.g. elastic limit). However, the use of mechanical sensors relies on costly and/or object-invasive setups while not allowing full coverage of the object as positioning a large amount of mechanical sensors may be inconvenient in most applications. Therefore, we propose a vision-based object-compliant shape control (OCSC) framework to reduce the amount of deformation the object needs to undergo to acquire the target shape (see <a href="#fig:OCSCproblem" class="figref">Fig.&nbsp;1</a>).</p><p>5pt</p><figure class="survey-figure" id="fig:OCSCproblem">
+<img src="img/cuiral1.png" alt="Figure" loading="lazy">
+<figcaption><strong>Figure 1.</strong> Comparison of two different solutions for the same shape control problem. The first one only considers extrinsic error between contour points whereas the second one defines the shape error through our proposed shape metric, resulting in a more object-compliant process (elements of the figure introduced in section <a href="#section:problemformulation" class="ref">1.3</a>).</figcaption>
+</figure></div>
+<h3 id="section:relatedWork" class="section-heading"><span class="sec-num">1.1</span> Related work</h3>
+<div class="section-body"><figure class="survey-figure" id="fig:setup">
+<img src="img/cuiral2.png" alt="Figure" loading="lazy">
+<figcaption><strong>Figure 2.</strong> Illustration of the problem setup and general shape control scheme. Object surfaces constitute the current and target shapes through their parameterised contour curves \(\gamma(s,t),\bar{\gamma}(\bar{s})\), with extrinsic representation through 2D coordinates \(\mathbf{x}(s)\), \(\bar{\mathbf{x}}(\bar{s})\). A contour map between \(\gamma(s,t)\) and \(\bar{\gamma}(\bar{s})\) is computed, serving as input for the shape control strategy that defines robot actions \(\mathbf{u}_g\) to be applied to the object. In this paper, we use Jacobian-based shape energy minimisation as shape control strategy. At each contour point \(s\), a local reference \(\Re(s)\) is defined through the tangent and normal vectors at \(s\) (see the detail at the right), where a geodesic ball \(B(s,r)\) of radius \(r\) is shown.</figcaption>
+</figure><p>Some approaches in the vision-based shape control literature, without focus on OCSC, use a reduced number of shape features (such as feature points or segments) in order to perform the shape control task (e.g., (<a href="references.html#ref-navarro2016automatic" class="citation" title="Automatic 3-D manipulation of soft objects by robotic arms with an adaptive deformation model">Navarro-Alarcon et al., 2016</a>; <a href="references.html#ref-6581888" class="citation" title="Model-Free Visually Servoed Deformation Control of Elastic Objects by Robot Manipulators">Navarro-Alarcón et al., 2013</a>)). This can be of use in certain applications, however, in these frameworks, features are <em>blind</em> to object parts that are not within their range of description and thus they are not suitable for OCSC, where a holistic analysis considers all of the object parts. Methods such as those presented in (<a href="references.html#ref-zhu2021vision" class="citation" title="Vision-based manipulation of deformable and rigid objects using subspace projections of 2-D contours">Zhu et al., 2021</a>; <a href="references.html#ref-lopez2020simultaneous" class="citation" title="Simultaneous shape control and transport with multiple robots">López-Nicolás et al., 2020</a>) or (<a href="references.html#ref-navarro2017fourier" class="citation" title="Fourier-based shape servoing: a new feedback method to actively deform soft objects into desired 2-D image contours">Navarro-Alarcon and Liu, 2017</a>) analyse the object&#x27;s shape in a global manner through its 2D visible silhouette and the use of homogeneous contour mappings; they are purely based on extrinsic errors<sup class="footnote" data-note="See (&lt;a href=&quot;references.html#ref-bronstein2007rock&quot; class=&quot;citation&quot; title=&quot;Rock, paper, and scissors: extrinsic vs. intrinsic similarity of non-rigid shapes&quot;&gt;Bronstein et al., 2007&lt;/a&gt;) for a definition of extrinsic in the context of shape analysis.">[1]</sup>. However, despite globally sampling the object&#x27;s geometry, some control methods require filtering the shape&#x27;s information (e.g., (<a href="references.html#ref-zhu2021vision" class="citation" title="Vision-based manipulation of deformable and rigid objects using subspace projections of 2-D contours">Zhu et al., 2021</a>), based on Principal Component Analysis). Such methods might be disregarding local yet critical deformation processes through filtering. We therefore focus on analysis like those proposed in (<a href="references.html#ref-lopez2020simultaneous" class="citation" title="Simultaneous shape control and transport with multiple robots">López-Nicolás et al., 2020</a>), based on point-to-point error, or (<a href="references.html#ref-navarro2017fourier" class="citation" title="Fourier-based shape servoing: a new feedback method to actively deform soft objects into desired 2-D image contours">Navarro-Alarcon and Liu, 2017</a>), based on frequency domain error, as they provide a holistic error definition where filtering is not necessarily required from a theoretical standpoint.</p><p>Some characteristic examples of point-to-point (P2P) and frequency domain defined shape errors (or shape energies) are presented in (<a href="references.html#ref-lopez2020simultaneous" class="citation" title="Simultaneous shape control and transport with multiple robots">López-Nicolás et al., 2020</a>) and (<a href="references.html#ref-navarro2017fourier" class="citation" title="Fourier-based shape servoing: a new feedback method to actively deform soft objects into desired 2-D image contours">Navarro-Alarcon and Liu, 2017</a>). Other methods tackle the shape error reduction defined by such energies while also incorporating additional terms that consider deformation cost. In particular, (<a href="references.html#ref-berenson2013manipulation" class="citation" title="Manipulation of deformable objects without modeling and simulating deformation">Berenson, 2013</a>), (<a href="references.html#ref-ruan2018accounting" class="citation" title="Accounting for directional rigidity and constraints in control for manipulation of deformable objects without physical simulation">Ruan et al., 2018</a>) and (<a href="references.html#ref-hu2018three" class="citation" title="Three-dimensional deformable object manipulation using fast online Gaussian process regression">Hu et al., 2018</a>) aim at reducing the P2P energy along with deformation costs associated to the object&#x27;s strain. Deformation costs in (<a href="references.html#ref-berenson2013manipulation" class="citation" title="Manipulation of deformable objects without modeling and simulating deformation">Berenson, 2013</a>) and (<a href="references.html#ref-ruan2018accounting" class="citation" title="Accounting for directional rigidity and constraints in control for manipulation of deformable objects without physical simulation">Ruan et al., 2018</a>) are based on the comparison of Euclidean point distances with respect to the geodesic distances between the at-rest object points. This deformation cost can be calculated directly in simulated processes where point correspondences between object states are known. However, in a real setup, such cost requires a mapping between object states. Method in (<a href="references.html#ref-ruan2018accounting" class="citation" title="Accounting for directional rigidity and constraints in control for manipulation of deformable objects without physical simulation">Ruan et al., 2018</a>), rather than computing a mapping, approximates the derivative of the strain cost with the miss-alignment (i.e., cosine value) between the gripper&#x27;s velocity vectors and the tangent vector (at the gripper&#x27;s position) to the geodesic paths defined between pairs of grippers. This approximation assumes pure tensile stress along geodesics between grippers and deformations around the grippers to be representative of deformations on the whole object. Another geodesic-distance based deformation cost is proposed in (<a href="references.html#ref-hu2018three" class="citation" title="Three-dimensional deformable object manipulation using fast online Gaussian process regression">Hu et al., 2018</a>), where the variations on local distance between landmark points are considered. Similarly to (<a href="references.html#ref-berenson2013manipulation" class="citation" title="Manipulation of deformable objects without modeling and simulating deformation">Berenson, 2013</a>), (<a href="references.html#ref-hu2018three" class="citation" title="Three-dimensional deformable object manipulation using fast online Gaussian process regression">Hu et al., 2018</a>) relies on tracking specific object points and disregards bending stress and deformations that do not significantly change geodesic distances.</p><p>A challenging problem regarding vision-based OCSC is the definition of a holistic shape metric that, without depending on the object&#x27;s texture, allows to generate low deformations between object states (rather than relying on additional deformation costs and/or constraints). Deformation costs and constraints can be used as support for such metric. However, neither the shape metric nor the additional constraints/costs should disregard changes in curvature: pronounced changes in curvature imply large bending stress while not producing significant changes on the object&#x27;s geodesic distances.</p></div>
+<h3 id="object-compliant-method-overview" class="section-heading"><span class="sec-num">1.2</span> Object-compliant method overview</h3>
+<div class="section-body">In this paper we present a vision-based OCSC framework for deformable objects that lack visual texture (i.e., objects whose surface points cannot be tracked). Other approaches that tackle OCSC either rely on objects with rich texture (e.g.,  (<a href="references.html#ref-berenson2013manipulation" class="citation" title="Manipulation of deformable objects without modeling and simulating deformation">Berenson, 2013</a>; <a href="references.html#ref-hu2018three" class="citation" title="Three-dimensional deformable object manipulation using fast online Gaussian process regression">Hu et al., 2018</a>)) or confine their analysis to the object regions that are close to the grippers (e.g., (<a href="references.html#ref-ruan2018accounting" class="citation" title="Accounting for directional rigidity and constraints in control for manipulation of deformable objects without physical simulation">Ruan et al., 2018</a>)). Our proposed method analyses the visible contour of the object in order to quantify the amount of deformation it undergoes. We focus on shape control processes involving slow and isotropic deformations that allow to disregard inertia.
+The main contributions of this paper are:
+<ul><li>ıtem A geometry-based deformation energy that constitutes a shape metric. Such metric considers the object&#x27;s geometric features in a multi-scale level and thus allows to quantify deformations in a holistic manner. Furthermore, when directly used as shape control error, the proposed metric inherently leads to more object-compliant behaviours than other conventional metrics (e.g., metrics as in (<a href="references.html#ref-lopez2020simultaneous" class="citation" title="Simultaneous shape control and transport with multiple robots">López-Nicolás et al., 2020</a>) or (<a href="references.html#ref-navarro2017fourier" class="citation" title="Fourier-based shape servoing: a new feedback method to actively deform soft objects into desired 2-D image contours">Navarro-Alarcon and Liu, 2017</a>)). We validate our shape metric as a deformation measure and as an object-compliant energy through comparisons in simulations and experiments.
+    ıtem An OCSC framework that extends the use of the proposed shape metric and allows to introduce deformation costs and constraints considering both changes in length (i.e., tensile and compression stress) and curvature (i.e., bending stress) of texture-less objects. In the literature, approaches such as (<a href="references.html#ref-berenson2013manipulation" class="citation" title="Manipulation of deformable objects without modeling and simulating deformation">Berenson, 2013</a>), (<a href="references.html#ref-ruan2018accounting" class="citation" title="Accounting for directional rigidity and constraints in control for manipulation of deformable objects without physical simulation">Ruan et al., 2018</a>) or (<a href="references.html#ref-hu2018three" class="citation" title="Three-dimensional deformable object manipulation using fast online Gaussian process regression">Hu et al., 2018</a>) consider excessive stretching but disregard deformations induced by pure compression or bending.</li></ul>
+The proposed object-compliant metric is introduced in section <a href="section-2-section-defEnergy.html#section:defEnergy" class="ref">2</a>. We develop on the OCSC framework in section <a href="section-3-section-shapecompliant.html#section:shapecompliant" class="ref">3</a>. The performance of the framework is illustrated in section <a href="section-4-section-experiments.html#section:experiments" class="ref">4</a>, where we present comparative experiments using a dual-arm manipulator (see the attached <strong>video</strong>).</div>
+<h3 id="section:problemformulation" class="section-heading"><span class="sec-num">1.3</span> Problem setup</h3>
+<div class="section-body">Consider 2D visual contour data extracted from video frames (see <a href="#fig:setup" class="figref">Fig.&nbsp;2</a>), that is a curve \(\gamma(s,t)\), parameterised by \(s\in \mathbb{R}\), obtained from the texture-less object being manipulated. Similarly, one can define the fixed target shape through a curve \(\bar{\gamma}(\bar{s})\), parameterised by \(\bar{s}\in \mathbb{R}\). Contour points have extrinsic global coordinates \(\mathbf{x}(s),\bar{\mathbf{x}}(\bar{s})\in\mathbb{R}^2\). We define local frames of reference \(\Re(s), \bar{\Re}(\bar{s})\) on \(\gamma(s), \bar{\gamma}(\bar{s})\) with orthogonal axes in the tangent and the normal space. The object is grasped by robotic grippers for which we assume proper grasping stability. Grippers \(g\) do not need to be visible or placed along the contour, they are modelled with single integrator dynamics and perform 3 DoF actions \(\mathbf{u}_g\in \mathbb{R}^2\times S^1\) (2 translations and 1 rotation).</div></section>
+
+        <!-- Prev / Next navigation -->
+        <div class="page-nav">
+            <a href="index.html" class="nav-btn prev-btn">← Home</a>
+            <a href="section-2-section-defEnergy.html" class="nav-btn next-btn">2. Geometry-based deformation energy →</a>
+        </div>
+    </main>
+</div>
+
+<!-- Back to top button -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+<!-- Scripts -->
+<script src="js/main.js"></script>
+
+</body>
+</html>

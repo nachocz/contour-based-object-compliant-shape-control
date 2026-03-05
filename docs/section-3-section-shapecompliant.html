@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3. OCSC framework — Contour based object-compliant shape control</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- KaTeX for math rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body, {
+            delimiters: [
+                {left: '\\[', right: '\\]', display: true},
+                {left: '\\(', right: '\\)', display: false},
+                {left: '$$', right: '$$', display: true},
+                {left: '$', right: '$', display: false}
+            ],
+            throwOnError: false
+        });"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Top navigation bar -->
+<nav class="top-nav" id="topNav">
+    <div class="nav-inner">
+        <a href="index.html" class="nav-title">OBJECT-COMPLIANT SHAPE CONTROL</a>
+        <div class="nav-section-select">
+            <select id="sectionSelect" onchange="if(this.value) window.location.href=this.value;">
+                <option value="index.html">Home</option>
+<option value="section-1-introduction.html">1. Introduction</option>
+<option value="section-2-section-defEnergy.html">2. Geometry-based deformation energy</option>
+<option value="section-3-section-shapecompliant.html" selected>3. OCSC framework</option>
+<option value="section-4-section-experiments.html">4. Experiments</option>
+<option value="section-5-conclusions.html">5. Conclusions</option>
+<option value="references.html">References</option>
+            </select>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="references.html">References</a>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- Hero / Paper header (only on index page) -->
+<header class="hero hidden">
+    <div class="hero-inner">
+        <p class="hero-journal">IEEE RA-L · 2023</p>
+        <h1 class="hero-title">Contour based object-compliant shape control</h1>
+        <p class="hero-authors">Ignacio Cuiral-Zueco, Yiannis Karayiannidis, Gonzalo López-Nicolás</p>
+        <p class="hero-affiliations">Manuscript received March 10, 2023; Accepted June 23, 2023. This paper was recommended for publication by Editor P. Vasseur upon evaluation of the Associate Editor and Reviewers' comments.
+This work was supported via projects PID2021-124137OB-I00 and TED2021-130224B-I00 funded by MCIN/AEI/10.13039/501100011033, by ERDF A way of making Europe and by the European Union NextGenerationEU/PRTR. This work was also partially supported by the Wallenberg AI, Autonomous Systems and Software Program (WASP) funded by the Knut and Alice Wallenberg Foundation.</p>
+    </div>
+</header>
+
+<!-- Main layout: sidebar + content -->
+<div class="layout">
+
+    <!-- Sidebar / Table of Contents -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-inner">
+            <h3 class="sidebar-title">Contents</h3>
+            <nav class="sidebar-nav" id="toc">
+                <ul class="toc-list"><li class="toc-section "><a href="section-1-introduction.html">1. Introduction</a>
+</li>
+<li class="toc-section "><a href="section-2-section-defEnergy.html">2. Geometry-based deformation energy</a>
+</li>
+<li class="toc-section active"><a href="section-3-section-shapecompliant.html">3. OCSC framework</a>
+<ul>
+<li class="toc-subsection"><a href="#object-compliant-energy-eoc">3.1. Object-compliant energy: $E_{OC}$</a>
+</li>
+<li class="toc-subsection"><a href="#section:elasticlimits">3.2. Elastic mapping based strain limits</a>
+</li>
+</ul>
+</li>
+<li class="toc-section "><a href="section-4-section-experiments.html">4. Experiments</a>
+</li>
+<li class="toc-section "><a href="section-5-conclusions.html">5. Conclusions</a>
+</li></ul>
+            </nav>
+            <div class="sidebar-refs">
+                <a href="references.html" class="sidebar-refs-link">References</a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main content area -->
+    <main class="content">
+        <section class="section-content"><h2 id="section:shapecompliant" class="section-heading"><span class="sec-num">3</span> OCSC framework</h2>
+<div class="section-body">The use of \(E_{\mathrm{MSN}}(\gamma(t),\bar{\gamma})\) as shape error favours object-compliant behaviour of the shape control system. However, some applications may require further penalising the amount of deformation during the control process in order to limit specific object configurations. The multi-scale definition of \(E_{\mathrm{MSN}}\) and the information enclosed in the elastic map \(\Pi\) allow for the object-compliant analysis to be taken further, we develop and exploit both concepts in this section.</div>
+<h3 id="object-compliant-energy-eoc" class="section-heading"><span class="sec-num">3.1</span> Object-compliant energy: $E_{OC}$</h3>
+<div class="section-body"><p>\(E_{\mathrm{MSN}}\) energy can be used to formulate both shape error \(E_{\mathrm{MSN}}(\gamma(t),\bar{\gamma})\) and deformation cost \(E_{\mathrm{MSN}}(\gamma(t_0),\gamma(t))\). One may suggest combining both in a shape control strategy that seeks reducing an object-compliant (OC) energy:
+<span id="eq:errorAndCostTotal"></span>\[
+    E_{\mathrm{OC}}(\gamma(t),\bar{\gamma})=E_{\mathrm{MSN}}(\gamma(t),\bar{\gamma})+\beta E_{\mathrm{MSN}}(\gamma(t_0),\gamma(t)),
+    \tag{8}
+\]
+where parameter \(\beta\geq0\) allows to weigh the deformation cost with respect to the shape error of the control task. Equation (<a href="#eq:errorAndCostTotal" class="ref">8</a>) constitutes the projection of two optimisation functions onto a single one \(E_{\mathrm{OC}}\). Since both cost functions are defined through the same metric \(E_{\mathrm{MSN}}\), (<a href="#eq:errorAndCostTotal" class="ref">8</a>) can be also regarded as shape-evolution path (parameterised by \(\beta\)) in the shape space defined by the shape representation (<a href="section-2-section-defEnergy.html#eq:MSNdescriptor" class="ref">1</a>). This feature means that establishing a specific value of \(\beta\) in (<a href="#eq:errorAndCostTotal" class="ref">8</a>) is equivalent to defining an new target shape \(\gamma_\beta\) in-between \(\gamma(t_0)\) and \(\bar{\gamma}\), resulting from an interpolation in the shape representation space defined by (<a href="section-2-section-defEnergy.html#eq:MSNdescriptor" class="ref">1</a>). With these considerations (<a href="#eq:errorAndCostTotal" class="ref">8</a>) can be expressed as:
+<span id="eq:errorAndCostTotal2"></span>\[
+    E_{\mathrm{OC}}(\gamma(t),\bar{\gamma})=E_{\mathrm{MSN}}(\gamma(t),\gamma_\beta).
+    \tag{9}
+\]
+The major issue with (<a href="#eq:errorAndCostTotal2" class="ref">9</a>) is that it does not consider <em>per se</em> how the object is deforming, but rather defining a closer reference \(\gamma_\beta\) in shape space. One could try to highly penalise deforming away from \(\gamma(t_0)\) by establishing very high values of \(\beta\) in (<a href="#eq:errorAndCostTotal" class="ref">8</a>). That would lead to re-defining a target shape \(\gamma_\beta\) in the neighbourhood of \(\gamma(t_0)\) (locally in shape space). Very close-by target shapes \(\gamma_\beta\) might imply a worse performance in shape control tasks. On the other hand, if we relax the deformation cost and establish low values of \(\beta\), the obtained reference shapes \(\gamma_\beta\) still do not guarantee an object-compliant shape evolution path towards \(\bar{\gamma}\).</p><p>For this reason, we propose to exploit the multi-scale nature of \(E_{\mathrm{MSN}}\) and define the following object-compliant energy:</p><p><span id="eq:OCenergy"></span>\[
+    E_{\mathrm{OC}}(\gamma(t),\bar{\gamma})=E_{\mathrm{MSN}}(\gamma(t),\bar{\gamma})
+    \\
+    +\beta\, \begin{matrix} \\
+\text{min} \\ \Pi \end{matrix}
+\int_{0}^{l(t)}\int_{0}^{r_{\mathrm{OC}}}\|\mathbf{l}(s,r,t)-\mathbf{l}(\Pi(s,t),r,t_0)\|^2\mathrm{d}r\mathrm{d}s,
+\tag{10}
+\]
+where the deformation cost (second term) is defined within a specific scale range \(r\in (0,r_{\mathrm{OC}}]\) (being \(0&lt;r_{\mathrm{OC}}\leq r_{\rm{max}}\)). As the scale value \(r_{\mathrm{OC}}\rightarrow0\), the second term in the right hand side of (<a href="#eq:OCenergy" class="ref">10</a>) becomes negligible thus (<a href="#eq:OCenergy" class="ref">10</a>) turns equivalent to (<a href="section-2-section-defEnergy.html#eq:MSNenergy" class="ref">3</a>). On the other hand, if \(r_{\mathrm{OC}}=r_{\rm{max}}\), (<a href="#eq:OCenergy" class="ref">10</a>) is equivalent to (<a href="#eq:errorAndCostTotal" class="ref">8</a>). That is, rather than disregarding the deformation cost in the formulation (as (<a href="section-2-section-defEnergy.html#eq:MSNenergy" class="ref">3</a>) does) or defining a specific intermediate shape state between two shapes like (<a href="#eq:errorAndCostTotal" class="ref">8</a>), the object-compliant energy \(E_{\mathrm{OC}}\) in (<a href="#eq:OCenergy" class="ref">10</a>) penalises changes in length and curvature on a specifically targeted range of scales.</p><p>This formulation allows to establish high penalisation values to the deformation cost (i.e., establish very high values for \(\beta\)) while not over-constraining the set of low deformation paths. If the target shape \(\bar{\gamma}\) is within (or nearby) any of the shape evolution paths defined by (<a href="#eq:OCenergy" class="ref">10</a>), deformations can be highly penalised while still allowing to significantly reduce the shape control error. The choice of \(r_{\mathrm{OC}}\) is closely related to the rigidness of the deformable object. If the object does not present a very high rigidness (e.g., a chewing gum), \(r_{\mathrm{OC}}\) can take very low values whereas objects with higher rigidness (e.g., a cardboard piece) will benefit from higher \(r_{\mathrm{OC}}\) values that penalise large changes in both local and larger-scale curvatures.</p></div>
+<h3 id="section:elasticlimits" class="section-heading"><span class="sec-num">3.2</span> Elastic mapping based strain limits</h3>
+<div class="section-body"><p>A global strain measure could be approximated through the change in the total length of the object \(e(t)={l(t)}/{l(t_0)}\). However, strain \(e(t)\) does not provide a reliable measure when deformations are unevenly distributed over the object. We therefore require a local measure of the strain that allows to detect strain limits being reached in specific object parts.</p><p>Under the assumption of isotropic behaviour, we propose characterising the object&#x27;s local strain through the evolution of the elastic map \(\Pi_\epsilon\) defined between its current state \(\gamma(t)\) and its initial state \(\gamma(t_0)\):
+<span id="eq:mapstrain"></span>\[
+     \Pi_\epsilon=\begin{matrix} \\
+\text{arg min} \\ \Pi_\epsilon \end{matrix}
+\int_{0}^{l(t)}\int_{0}^{r_{\rm{max}}}\|\mathbf{l}(s,r,t)-\mathbf{l}(\Pi_\epsilon(s,t),r,t_0)\|^2\mathrm{d}r\mathrm{d}s.
+\tag{11}
+\]
+That is, we approximate the local strain \(\epsilon(s,t)\) as:
+<span id="eq:pistrain"></span>\[
+    \epsilon(s,t)\approx \left. \frac{\partial\Pi_\epsilon(s,t)}{\partial s}\right |_t .
+\tag{12}
+\]
+ Partial derivative \(\partial\Pi_\epsilon(s,t)/\partial s\) provides a measure of local change in the relative density of the object (with respect to its density at \(t_0\)). If \(\epsilon(s,t)=1\) the object mass distribution at point \(s\) is the same as in the initial time instant. On the other hand, if \(\epsilon(s,t)&gt;1\) or \(\epsilon(s,t)&lt;1\) the object has been respectively stretched or compressed at \(s\), respectively.</p></div></section>
+
+        <!-- Prev / Next navigation -->
+        <div class="page-nav">
+            <a href="section-2-section-defEnergy.html" class="nav-btn prev-btn">← 2. Geometry-based deformation energy</a>
+            <a href="section-4-section-experiments.html" class="nav-btn next-btn">4. Experiments →</a>
+        </div>
+    </main>
+</div>
+
+<!-- Back to top button -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+<!-- Scripts -->
+<script src="js/main.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>References — Contour based object-compliant shape control</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- KaTeX for math rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body, {
+            delimiters: [
+                {left: '\\[', right: '\\]', display: true},
+                {left: '\\(', right: '\\)', display: false},
+                {left: '$$', right: '$$', display: true},
+                {left: '$', right: '$', display: false}
+            ],
+            throwOnError: false
+        });"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Top navigation bar -->
+<nav class="top-nav" id="topNav">
+    <div class="nav-inner">
+        <a href="index.html" class="nav-title">OBJECT-COMPLIANT SHAPE CONTROL</a>
+        <div class="nav-section-select">
+            <select id="sectionSelect" onchange="if(this.value) window.location.href=this.value;">
+                <option value="index.html">Home</option>
+<option value="section-1-introduction.html">1. Introduction</option>
+<option value="section-2-section-defEnergy.html">2. Geometry-based deformation energy</option>
+<option value="section-3-section-shapecompliant.html">3. OCSC framework</option>
+<option value="section-4-section-experiments.html">4. Experiments</option>
+<option value="section-5-conclusions.html">5. Conclusions</option>
+<option value="references.html" selected>References</option>
+            </select>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="references.html">References</a>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- Hero / Paper header (only on index page) -->
+<header class="hero hidden">
+    <div class="hero-inner">
+        <p class="hero-journal">IEEE RA-L · 2023</p>
+        <h1 class="hero-title">Contour based object-compliant shape control</h1>
+        <p class="hero-authors">Ignacio Cuiral-Zueco, Yiannis Karayiannidis, Gonzalo López-Nicolás</p>
+        <p class="hero-affiliations">Manuscript received March 10, 2023; Accepted June 23, 2023. This paper was recommended for publication by Editor P. Vasseur upon evaluation of the Associate Editor and Reviewers' comments.
+This work was supported via projects PID2021-124137OB-I00 and TED2021-130224B-I00 funded by MCIN/AEI/10.13039/501100011033, by ERDF A way of making Europe and by the European Union NextGenerationEU/PRTR. This work was also partially supported by the Wallenberg AI, Autonomous Systems and Software Program (WASP) funded by the Knut and Alice Wallenberg Foundation.</p>
+    </div>
+</header>
+
+<!-- Main layout: sidebar + content -->
+<div class="layout">
+
+    <!-- Sidebar / Table of Contents -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-inner">
+            <h3 class="sidebar-title">Contents</h3>
+            <nav class="sidebar-nav" id="toc">
+                <ul class="toc-list"><li class="toc-section "><a href="section-1-introduction.html">1. Introduction</a>
+</li>
+<li class="toc-section "><a href="section-2-section-defEnergy.html">2. Geometry-based deformation energy</a>
+</li>
+<li class="toc-section "><a href="section-3-section-shapecompliant.html">3. OCSC framework</a>
+</li>
+<li class="toc-section "><a href="section-4-section-experiments.html">4. Experiments</a>
+</li>
+<li class="toc-section "><a href="section-5-conclusions.html">5. Conclusions</a>
+</li></ul>
+            </nav>
+            <div class="sidebar-refs">
+                <a href="references.html" class="sidebar-refs-link">References</a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main content area -->
+    <main class="content">
+        
+            <section class="references-section" id="references">
+                <h2 class="section-heading">References (18)</h2>
+                <div class="references-search">
+                    <input type="text" id="refSearch" placeholder="Search references..."
+                           class="ref-search-input">
+                </div>
+                <div class="references-list">
+<p class="reference-entry" id="ref-al2013continuous">Al-Aifari et al.. (2013). "Continuous procrustes distance between two surfaces". <em>Communications on Pure and Applied Mathematics</em>. vol. 66, pp. 934–964.</p>
+<p class="reference-entry" id="ref-aranda2020monocular">Aranda et al.. (2020). "Monocular Visual Shape Tracking and Servoing for Isometrically Deforming Objects". <em>IEEE/RSJ International Conference on Intelligent Robots and Systems</em>.</p>
+<p class="reference-entry" id="ref-berenson2013manipulation">Berenson. (2013). "Manipulation of deformable objects without modeling and simulating deformation". <em>IEEE/RSJ International Conference on Intelligent Robots and Systems</em>.</p>
+<p class="reference-entry" id="ref-bronstein2007rock">Bronstein et al.. (2007). "Rock, paper, and scissors: extrinsic vs. intrinsic similarity of non-rigid shapes". <em>IEEE 11th International Conference on Computer Vision</em>.</p>
+<p class="reference-entry" id="ref-cuiraliros2021">Cuiral-Zueco and López-Nicolás. (2021). "Multi-scale Laplacian-based {FMM} for shape control". <em>IEEE/RSJ International Conference on Intelligent Robots and Systems</em>.</p>
+<p class="reference-entry" id="ref-herguedas2019survey">Herguedas et al.. (2019). "Survey on multi-robot manipulation of deformable objects". <em>24th IEEE International Conference on Emerging Technologies and Factory Automation</em>.</p>
+<p class="reference-entry" id="ref-hu2018three">Hu et al.. (2018). "Three-dimensional deformable object manipulation using fast online {Gaussian} process regression". <em>IEEE Robotics and Automation Letters</em>. vol. 3, pp. 979–986.</p>
+<p class="reference-entry" id="ref-jermyn2012elastic">Jermyn et al.. (2012). "Elastic shape matching of parameterized surfaces using square root normal fields". <em>European conference on computer vision</em>.</p>
+<p class="reference-entry" id="ref-jimenez2012survey">Jiménez. (2012). "Survey on model-based manipulation planning of deformable objects". <em>Robotics and computer-integrated manufacturing</em>. vol. 28, pp. 154–163.</p>
+<p class="reference-entry" id="ref-lopez2020simultaneous">López-Nicolás et al.. (2020). "Simultaneous shape control and transport with multiple robots". <em>IEEE International Conference on Robotic Computing</em>.</p>
+<p class="reference-entry" id="ref-navarro2016automatic">Navarro-Alarcon et al.. (2016). "Automatic {3-D} manipulation of soft objects by robotic arms with an adaptive deformation model". <em>IEEE Transactions on Robotics</em>. vol. 32, pp. 429–441.</p>
+<p class="reference-entry" id="ref-navarro2017fourier">Navarro-Alarcon and Liu. (2017). "Fourier-based shape servoing: a new feedback method to actively deform soft objects into desired {2-D} image contours". <em>IEEE Transactions on Robotics</em>. vol. 34, pp. 272–279.</p>
+<p class="reference-entry" id="ref-6581888">Navarro-Alarcón et al.. (2013). "Model-Free Visually Servoed Deformation Control of Elastic Objects by Robot Manipulators". <em>IEEE Transactions on Robotics</em>. vol. 29, pp. 1457-1468. <a href="https://doi.org/10.1109/TRO.2013.2275651" target="_blank" class="ref-link">[DOI]</a></p>
+<p class="reference-entry" id="ref-parseval1806memoire">Parseval. (1806). "Mémoire sur les séries et sur l’intégration complète d’une équation aux différences partielles linéaires du second ordre, à coefficients constants". <em>Mém. prés. par divers savants, Acad. des Sciences, Paris,(1)</em>. vol. 1, pp. 638–648.</p>
+<p class="reference-entry" id="ref-ruan2018accounting">Ruan et al.. (2018). "Accounting for directional rigidity and constraints in control for manipulation of deformable objects without physical simulation". <em>IEEE/RSJ International Conference on Intelligent Robots and Systems</em>.</p>
+<p class="reference-entry" id="ref-shetab2022rigid">Shetab-Bushehri et al.. (2022). "As-Rigid-As-Possible Shape Servoing". <em>IEEE Robotics and Automation Letters</em>. vol. 7, pp. 3898-3905.</p>
+<p class="reference-entry" id="ref-suberkrub2022feel">Süberkrüb et al.. (2022). "Feel the Tension: Manipulation of Deformable Linear Objects in Environments with Fixtures using Force Information". <em>IEEE/RSJ International Conference on Intelligent Robots and Systems</em>.</p>
+<p class="reference-entry" id="ref-zhu2021vision">Zhu et al.. (2021). "Vision-based manipulation of deformable and rigid objects using subspace projections of {2-D} contours". <em>Robotics and Autonomous Systems</em>. vol. 142, pp. 103798.</p>
+</div>
+            </section>
+        
+
+        <!-- Prev / Next navigation -->
+        <div class="page-nav">
+            <a href="section-5-conclusions.html" class="nav-btn prev-btn">← 5. Conclusions</a>
+            
+        </div>
+    </main>
+</div>
+
+<!-- Back to top button -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+<!-- Scripts -->
+<script src="js/main.js"></script>
+
+</body>
+</html>
